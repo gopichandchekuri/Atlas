@@ -79,7 +79,7 @@ public class InventoryServiceImpl implements InventoryService {
         long newAvailable=currentAvailable+request.quantityChange();
 
         if(newAvailable<0){
-            throw new BusinessRuleException("Not enough stock: available "+currentAvailable+", requested change"+request.quantityChange());
+            throw new BusinessRuleException("Not enough stock: available "+currentAvailable+", requested change "+request.quantityChange());
         }
 
         if(newAvailable>MAX_STOCK_PER_LINE){
