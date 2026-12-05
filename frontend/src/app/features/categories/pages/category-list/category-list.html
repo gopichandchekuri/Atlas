@@ -1,0 +1,46 @@
+<section class="catgeory-page">
+    <h1> Categories</h1>
+    @if(loading()){
+    <p class="info"> loading categories...</p>
+    }
+
+    @else if((errorMessage())){
+
+    <div class="error">
+        <p>{{errorMessage()}}</p>
+        <button type="button" (click)="loadCategories()">Try again</button>
+
+    </div>
+
+
+    }@else{
+
+    <table class="categories-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for(category of sortedCategories(); track category.id){
+            <tr>
+                <td>{{category.id}}</td>
+                <td>{{category.name}}</td>
+                <td>{{category.description}}</td>
+                <td>{{category.status}}</td>
+            </tr>
+
+            }@empty {
+            <tr>
+                <td colspan="4">No categories found.</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    }
+</section>
