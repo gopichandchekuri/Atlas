@@ -1,46 +1,53 @@
-<section class="catgeory-page">
-    <h1> Categories</h1>
-    @if(loading()){
-    <p class="info"> loading categories...</p>
-    }
-
-    @else if((errorMessage())){
-
-    <div class="error">
-        <p>{{errorMessage()}}</p>
-        <button type="button" (click)="loadCategories()">Try again</button>
-
+<section class="category-page">
+    <div class="page-header">
+        <h1>Categories</h1>
+        @if (!loading() && !errorMessage()) {
+        <span class="count">{{ sortedCategories().length }}</span>
+        }
     </div>
 
+    @if (loading()) {
+    <p class="loading">Loading categories…</p>
+    }
 
-    }@else{
+    @else if (errorMessage()) {
+    <div class="error" role="alert">
+        <p>{{ errorMessage() }}</p>
+        <button type="button" (click)="loadCategories()">Try again</button>
+    </div>
+    }
 
-    <table class="categories-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+    @else {
+    <div class="table-wrap">
+        <table class="category-table">
+            <thead>
+                <tr>
+                    <th class="col-id">ID</th>
+                    <th class="col-name">Name</th>
+                    <th>Description</th>
+                    <th class="col-status">Status</th>
+                </tr>
+            </thead>
 
-        <tbody>
-            @for(category of sortedCategories(); track category.id){
-            <tr>
-                <td>{{category.id}}</td>
-                <td>{{category.name}}</td>
-                <td>{{category.description}}</td>
-                <td>{{category.status}}</td>
-            </tr>
-
-            }@empty {
-            <tr>
-                <td colspan="4">No categories found.</td>
-            </tr>
-            }
-        </tbody>
-    </table>
-
+            <tbody>
+                @for (category of sortedCategories(); track category.id) {
+                <tr>
+                    <td class="col-id">{{ category.id }}</td>
+                    <td class="col-name">{{ category.name }}</td>
+                    <td class="description">{{ category.description || '—' }}</td>
+                    <td class="col-status">
+                        <span class="status" [attr.data-status]="category.status.toLowerCase()">
+                            {{ category.status.toLowerCase() }}
+                        </span>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="4" class="empty">No categories yet.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
     }
 </section>
