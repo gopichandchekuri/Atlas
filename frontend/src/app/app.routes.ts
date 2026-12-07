@@ -10,6 +10,15 @@ export const routes: Routes = [
                 .then((module) => module.CategoryList),
     },
 
-    { path: '**', redirectTo: 'categories' }
+    {
+        path: 'products',
+        loadComponent: () =>
+            import('./features/products/pages/product-list/product-list')
+                .then((module) => module.ProductList),
+    },
+
+    { path: '**', redirectTo: 'categories' },
+
+
 
 ];

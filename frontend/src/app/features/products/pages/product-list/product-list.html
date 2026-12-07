@@ -1,0 +1,57 @@
+<section class="product-page">
+    <div class="page-header">
+        <h1>Products</h1>
+        @if (!loading() && !errorMessage()) {
+        <span class="count">{{ activeProductCount() }} active / {{ products().length }} total</span>
+        }
+    </div>
+
+    @if (loading()) {
+    <p class="loading">Loading products…</p>
+    }
+
+    @else if (errorMessage()) {
+    <div class="error" role="alert">
+        <p>{{ errorMessage() }}</p>
+        <button type="button" (click)="loadProducts()">Try again</button>
+    </div>
+    }
+
+    @else {
+    <div class="table-wrap">
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th class="col-sku">SKU</th>
+                    <th class="col-name">Name</th>
+                    <th>Category</th>
+                    <th class="col-price">Price</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-updated">Updated</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (product of sortedProducts(); track product.id) {
+                <tr>
+                    <td class="col-sku">{{ product.sku }}</td>
+                    <td class="col-name">{{ product.name }}</td>
+                    <td class="category">{{ product.categoryName || '—' }}</td>
+                    <td class="col-price">{{ product.price | currency: 'INR' }}</td>
+                    <td class="col-status">
+                        <span class="status" [attr.data-status]="product.status.toLowerCase()">
+                            {{ product.status.toLowerCase() }}
+                        </span>
+                    </td>
+                    <td class="col-updated">{{ product.updatedAt | date: 'dd MMM yyyy' }}</td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="6" class="empty">No products yet.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</section>
