@@ -61,6 +61,16 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getProductsByCategoryId(Long categoryId) {
+       if(!categoryRepository.existsById(categoryId)){
+           throw new ResourceNotFoundException("Category not found with id: " + categoryId);
+       }
+
+        return productRepository.findByCategoryId(categoryId).stream().map(this::toResponse).toList();
+    }
+
+    @Override
     @Transactional
     public ProductResponse updateProduct(Long productId,ProductRequest request){
       Product product=findProductOrThrow(productId);
