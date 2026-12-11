@@ -17,6 +17,13 @@ export const routes: Routes = [
                 .then((module) => module.ProductList),
     },
 
+    {
+        path: 'categories/new',
+        loadComponent: () =>
+            import('./features/categories/pages/category-form/category-form')
+                .then((module) => module.CategoryForm),
+    },
+
     { path: '**', redirectTo: 'categories' },
 
 

@@ -1,0 +1,45 @@
+<section class="form-page">
+    <h1>New Category</h1>
+    <form class="form-card" [formGroup]="categoryForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field">
+            <label for="name">Name<span class="required">*</span></label>
+            <input id="name" type="text" formControlName="name"
+                [class.invalid]="nameControl.invalid && nameControl.touched" />
+            @if(nameControl.touched && nameControl.hasError('blank'))
+            {
+            <small class="field-error">Name is required.</small>
+            }
+
+            @if(nameControl.touched && nameControl.hasError('maxlength'))
+            {
+            <small class="field-error">Name must be at most {{ nameMaxLength }} characters.</small>
+
+            }
+        </div>
+
+        <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" rows="4" formControlName="description"
+                [class.invalid]="descriptionControl.invalid"></textarea>
+            <small class="hint">{{ descriptionControl.value.length }} / {{ descriptionMaxLength }}</small>
+
+            @if(descriptionControl.hasError('maxlength')){
+            <small class="field-error">Description must be at most {{ descriptionMaxLength }} characters.</small>
+            }
+        </div>
+
+        @if(serverError()){
+        <div class="error">{{ serverError() }}</div>
+        }
+
+        <div class="actions">
+            <a class="btn-secondary" routerLink="/categories">Cancel</a>
+            <button class="btn-primary" type="submit" [disabled]="saving()">
+                {{saving()?'saving...':'Save Category'}}
+            </button>
+
+        </div>
+
+    </form>
+
+</section>

@@ -5,10 +5,11 @@ import { finalize } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorResponse } from '../../../../core/models/error-response.model';
 import { toErrorMessage } from '../../../../core/utils/http-error.util';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-category-list',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './category-list.html',
   styleUrl: './category-list.css',
 })

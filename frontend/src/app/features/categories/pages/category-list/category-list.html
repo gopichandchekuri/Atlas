@@ -4,6 +4,7 @@
         @if (!loading() && !errorMessage()) {
         <span class="count">{{ sortedCategories().length }}</span>
         }
+        <a class="btn-primary" routerLink="/categories/new">+ New Category</a>
     </div>
 
     @if (loading()) {
