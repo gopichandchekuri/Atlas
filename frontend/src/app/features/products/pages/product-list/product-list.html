@@ -23,6 +23,8 @@
                 </select>
             </div>
         </div>
+
+        <a class="btn-primary" routerLink="/products/new">+ New Product</a>
     </div>
 
     @if (loading()) {
@@ -43,13 +45,16 @@
                     <th class="col-price">Price</th>
                     <th class="col-status">Status</th>
                     <th class="col-updated">Updated</th>
+                    <th class="col-actions"><span class="visually-hidden">Actions</span></th>
                 </tr>
             </thead>
             <tbody>
                 @for (product of sortedProducts(); track product.id) {
                 <tr>
                     <td class="col-sku">{{ product.sku }}</td>
-                    <td class="col-name">{{ product.name }}</td>
+                    <td class="col-name">
+                        <a class="name-link" [routerLink]="['/products', product.id, 'edit']">{{ product.name }}</a>
+                    </td>
                     <td class="category">{{ product.categoryName || '—' }}</td>
                     <td class="col-price">{{ product.price | currency: 'INR' }}</td>
                     <td class="col-status">
@@ -58,10 +63,13 @@
                         </span>
                     </td>
                     <td class="col-updated">{{ product.updatedAt | date: 'dd MMM yyyy' }}</td>
+                    <td class="col-actions">
+                        <a class="edit-link" [routerLink]="['/products', product.id, 'edit']">Edit</a>
+                    </td>
                 </tr>
                 } @empty {
                 <tr>
-                    <td colspan="6" class="empty">
+                    <td colspan="7" class="empty">
                         @if (selectedCategoryId() !== null) {
                         No products in this category yet.
                         } @else {

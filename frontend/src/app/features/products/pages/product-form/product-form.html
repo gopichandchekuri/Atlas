@@ -1,0 +1,112 @@
+<section class="form-page">
+    <a class="back-link" routerLink="/products">← Products</a>
+    <h1>{{ isEditMode() ? 'Edit Product' : 'New Product' }}</h1>
+
+    @if (loading()) {
+    <p class="loading">Loading…</p>
+    } @else if (loadError()) {
+    <div class="error" role="alert">
+        <p>{{ loadError() }}</p>
+        <a routerLink="/products">Back to products</a>
+    </div>
+    } @else {
+    <form class="form-card" [formGroup]="productForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="sku">SKU<span class="required">*</span></label>
+                <input id="sku" type="text" formControlName="sku" class="sku-input" placeholder="e.g. TV-SONY-55"
+                    autocomplete="off" [class.invalid]="controls.sku.invalid && controls.sku.touched" />
+                @if (controls.sku.touched && controls.sku.hasError('blank')) {
+                <small class="field-error">SKU is required.</small>
+                } @else if (controls.sku.touched && controls.sku.hasError('pattern')) {
+                <small class="field-error">Use only letters, numbers and hyphens (3–40 characters).</small>
+                } @else {
+                <small class="hint-left">Letters, numbers and hyphens. 3–40 characters.</small>
+                }
+            </div>
+
+            <div class="field">
+                <label for="categoryId">Category<span class="required">*</span></label>
+                <div class="select-wrap">
+                    <select id="categoryId" formControlName="categoryId"
+                        [class.invalid]="controls.categoryId.invalid && controls.categoryId.touched">
+                        <option [ngValue]="null" disabled>Select a category</option>
+                        @for (category of selectableCategories(); track category.id) {
+                        <option [ngValue]="category.id">{{ category.name }}</option>
+                        }
+                    </select>
+                </div>
+                @if (controls.categoryId.touched && controls.categoryId.hasError('required')) {
+                <small class="field-error">Please select a category.</small>
+                }
+                @if (selectableCategories().length === 0) {
+                <small class="hint-left">
+                    No active categories yet. <a routerLink="/categories/new">Create one first</a>.
+                </small>
+                }
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="name">Name<span class="required">*</span></label>
+            <input id="name" type="text" formControlName="name"
+                [class.invalid]="controls.name.invalid && controls.name.touched" />
+            @if (controls.name.touched && controls.name.hasError('blank')) {
+            <small class="field-error">Name is required.</small>
+            }
+            @if (controls.name.hasError('maxlength')) {
+            <small class="field-error">Name must be at most {{ nameMaxLength }} characters.</small>
+            }
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="price">Price<span class="required">*</span></label>
+                <div class="input-prefix">
+                    <span class="prefix">₹</span>
+                    <input id="price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00"
+                        formControlName="price" [class.invalid]="controls.price.invalid && controls.price.touched" />
+                </div>
+                @if (controls.price.touched && controls.price.hasError('required')) {
+                <small class="field-error">Price is required.</small>
+                }
+                @if (controls.price.hasError('min')) {
+                <small class="field-error">Price must be at least ₹{{ priceMin }}.</small>
+                }
+                @if (controls.price.hasError('max')) {
+                <small class="field-error">Price must be at most ₹{{ priceMax.toLocaleString('en-IN') }}.</small>
+                }
+                @if (controls.price.hasError('maxDecimals')) {
+                <small class="field-error">Use at most 2 decimal places (paise).</small>
+                }
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" rows="4" formControlName="description"
+                [class.invalid]="controls.description.invalid"></textarea>
+            <small class="hint">{{ controls.description.value.length }} / {{ descriptionMaxLength }}</small>
+            @if (controls.description.hasError('maxlength')) {
+            <small class="field-error">Description must be at most {{ descriptionMaxLength }} characters.</small>
+            }
+        </div>
+
+        @if (serverError()) {
+        <div class="error" role="alert">{{ serverError() }}</div>
+        }
+
+        <div class="actions">
+            <a class="btn-secondary" routerLink="/products">Cancel</a>
+            <button class="btn-primary" type="submit" [disabled]="saving()">
+                @if (saving()) {
+                Saving…
+                } @else {
+                {{ isEditMode() ? 'Update Product' : 'Save Product' }}
+                }
+            </button>
+        </div>
+    </form>
+    }
+</section>

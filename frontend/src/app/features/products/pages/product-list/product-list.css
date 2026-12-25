@@ -38,6 +38,29 @@ h1 {
     align-self: center;
 }
 
+/* New product button */
+.btn-primary {
+    align-self: center;
+    padding: 6px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary:hover {
+    opacity: 0.88;
+}
+
+.btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(28, 27, 25, 0.15);
+}
+
 .filter-bar label {
     font-size: 13px;
     color: var(--text-muted);
@@ -190,6 +213,42 @@ h1 {
     white-space: nowrap;
 }
 
+/* Row actions */
+.name-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.name-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.product-table .col-actions {
+    width: 72px;
+    text-align: right;
+}
+
+.edit-link {
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.edit-link:hover {
+    background: var(--surface-muted);
+}
+
+.edit-link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(28, 27, 25, 0.15);
+}
+
 /* Status */
 .status {
     display: inline-flex;
@@ -246,5 +305,10 @@ h1 {
 
     .select-wrap {
         flex: 1;
+    }
+
+    .btn-primary {
+        order: -1;
+        margin-left: auto;
     }
 }
